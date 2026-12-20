@@ -77,6 +77,23 @@
     return state.type === 'nco' ? state.nco : state.nic;
   }
 
+  // Escape text first, then wrap every literal occurrence of the search term.
+  // This keeps descriptions safe to render while making matches easy to spot.
+  function highlightText(value) {
+    const text = String(value ?? '');
+    const term = $('searchInput').value.trim();
+    if (!term) return escapeHtml(text);
+
+    const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const matcher = new RegExp(`(${escapedTerm})`, 'giu');
+    return text
+      .split(matcher)
+      .map(part => part && part.toLocaleLowerCase() === term.toLocaleLowerCase()
+        ? `<mark class="search-match">${escapeHtml(part)}</mark>`
+        : escapeHtml(part))
+      .join('');
+  }
+
   function bilingualText(row) {
     const primary = state.language === 'ml' ? row.ml : row.en;
     const secondary = state.language === 'ml' ? row.en : row.ml;
@@ -94,15 +111,15 @@
     return `
       <div class="result-bilingual">
         <div class="result-primary">
-          ${escapeHtml(primary || secondary || '')}
+          ${highlightText(primary || secondary || '')}
         </div>
         <div class="result-secondary">
-          ${escapeHtml(secondary || primary || '')}
+          ${highlightText(secondary || primary || '')}
         </div>
         ${showFullDescription ? `
           <div class="result-full-description">
-            <div class="result-full-primary">${escapeHtml(fullPrimary || fullSecondary || '')}</div>
-            <div class="result-full-secondary">${escapeHtml(fullSecondary || fullPrimary || '')}</div>
+            <div class="result-full-primary">${highlightText(fullPrimary || fullSecondary || '')}</div>
+            <div class="result-full-secondary">${highlightText(fullSecondary || fullPrimary || '')}</div>
           </div>
         ` : ''}
       </div>

@@ -33,3 +33,6 @@ h1{margin:0 0 16px;color:var(--navy);font-size:23px;line-height:1.35}
 [hidden]{display:none!important}
 @media(max-width:600px){.app-shell{padding:0 13px 24px}.topbar{min-height:64px}.brand-title{font-size:15px}.language-toggle{padding:7px 13px;font-size:13px}.question-switch{gap:7px;margin:17px 0 12px}.question-tab{min-height:64px;padding:9px;gap:8px;font-size:13px}.question-tab.active{padding:8px}.question-number{padding:4px 6px;font-size:11px}.lookup-section{padding:16px 13px;border-radius:13px}h1{font-size:20px}.result-item{padding:11px 3px}.result-primary{font-size:14px}.result-secondary{font-size:13px}}
 @media(max-width:390px){.question-switch{grid-template-columns:1fr}.question-tab{min-height:56px}}
+
+/* Yellow emphasis for text matching the current search. */
+.search-match{background:#ffeb3b;color:#1f2937;border-radius:2px;padding:0 1px;font-weight:800;box-decoration-break:clone;-webkit-box-decoration-break:clone}
