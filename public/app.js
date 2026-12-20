@@ -81,6 +81,16 @@
     const primary = state.language === 'ml' ? row.ml : row.en;
     const secondary = state.language === 'ml' ? row.en : row.ml;
 
+    const fullPrimary = state.language === 'ml' ? row.fullMl : row.fullEn;
+    const fullSecondary = state.language === 'ml' ? row.fullEn : row.fullMl;
+    const hasFullDescription = Boolean(fullPrimary || fullSecondary);
+
+    // Keep the initial list compact. When a search is entered, show the
+    // complete description for each matching code so the matched item can
+    // be identified within the full occupation/industry list.
+    const showFullDescription =
+      normalize($('searchInput').value).length > 0 && hasFullDescription;
+
     return `
       <div class="result-bilingual">
         <div class="result-primary">
@@ -89,6 +99,12 @@
         <div class="result-secondary">
           ${escapeHtml(secondary || primary || '')}
         </div>
+        ${showFullDescription ? `
+          <div class="result-full-description">
+            <div class="result-full-primary">${escapeHtml(fullPrimary || fullSecondary || '')}</div>
+            <div class="result-full-secondary">${escapeHtml(fullSecondary || fullPrimary || '')}</div>
+          </div>
+        ` : ''}
       </div>
     `;
   }
@@ -99,9 +115,14 @@
 
     if (!term) return rows;
 
+    // Search the code, short class description and the complete bilingual
+    // occupation/industry list supplied in the NIC/NCO source workbook.
     return rows.filter(row =>
+      normalize(row.code).includes(term) ||
       normalize(row.en).includes(term) ||
-      normalize(row.ml).includes(term)
+      normalize(row.ml).includes(term) ||
+      normalize(row.fullEn).includes(term) ||
+      normalize(row.fullMl).includes(term)
     );
   }
 

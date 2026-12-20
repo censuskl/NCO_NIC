@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nco-nic-ready-reckoner-v2-simple-text';
+const CACHE_NAME = 'nco-nic-ready-reckoner-v3-full-description';
 const APP_FILES = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest',
   '/data/nco.json', '/data/nic.json',
