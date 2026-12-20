@@ -1,0 +1,130 @@
+(() => {
+  'use strict';
+
+  const WORDS = {
+    ml: {
+      language: 'English',
+      q20: 'തൊഴിൽ',
+      q21: 'വ്യവസായം, വ്യാപാരം അല്ലെങ്കിൽ സേവനത്തിന്റെ സ്വഭാവം',
+      searchOccupation: 'തൊഴിൽ പേര് തിരയുക',
+      searchIndustry: 'വ്യവസായം, വ്യാപാരം അല്ലെങ്കിൽ സേവനത്തിന്റെ പേര് തിരയുക',
+      more: 'കൂടുതൽ',
+      noResults: 'ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല'
+    },
+    en: {
+      language: 'മലയാളം',
+      q20: 'Occupation',
+      q21: 'Nature of Industry, Trade or Service',
+      searchOccupation: 'Search occupation',
+      searchIndustry: 'Search industry, trade or service',
+      more: 'More',
+      noResults: 'No results found'
+    }
+  };
+
+  const state = { language: 'ml', type: 'nco', nco: [], nic: [], limit: 40 };
+  const $ = id => document.getElementById(id);
+  const normalize = value => String(value ?? '').normalize('NFC').toLocaleLowerCase().replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+  const words = () => WORDS[state.language];
+
+  async function load() {
+    const [ncoResponse, nicResponse] = await Promise.all([
+      fetch('/data/nco.json'),
+      fetch('/data/nic.json')
+    ]);
+    if (!ncoResponse.ok || !nicResponse.ok) throw new Error('Could not load the description lists.');
+    [state.nco, state.nic] = await Promise.all([ncoResponse.json(), nicResponse.json()]);
+  }
+
+  function currentList() {
+    return state.type === 'nco' ? state.nco : state.nic;
+  }
+
+  function bilingualText(row) {
+    const primary = state.language === 'ml' ? row.ml : row.en;
+    const secondary = state.language === 'ml' ? row.en : row.ml;
+    return `<div class="result-bilingual"><div class="result-primary">${escapeHtml(primary || secondary || '')}</div><div class="result-secondary">${escapeHtml(secondary || primary || '')}</div></div>`;
+  }
+
+  function matches() {
+    const term = normalize($('searchInput').value);
+    const rows = currentList();
+    if (!term) return rows;
+    return rows.filter(row => normalize(row.en).includes(term) || normalize(row.ml).includes(term));
+  }
+
+  function render() {
+    const items = matches();
+    const shown = items.slice(0, state.limit);
+    $('results').innerHTML = shown.map(row => `<div class="result-item">${bilingualText(row)}</div>`).join('');
+    $('noResults').hidden = items.length !== 0;
+    $('showMore').hidden = items.length <= shown.length;
+    $('showMore').textContent = words().more;
+    $('clearSearch').hidden = !$('searchInput').value;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[character]));
+  }
+
+  function updateLanguage() {
+    const w = words();
+    document.documentElement.lang = state.language;
+    $('languageToggle').textContent = w.language;
+    $('q20Label').textContent = w.q20;
+    $('q21Label').textContent = w.q21;
+    $('questionTitle').textContent = state.type === 'nco' ? w.q20 : w.q21;
+    const placeholder = state.type === 'nco' ? w.searchOccupation : w.searchIndustry;
+    $('searchInput').placeholder = placeholder;
+    $('searchLabel').textContent = placeholder;
+    $('noResults').textContent = w.noResults;
+    render();
+  }
+
+  function selectType(type) {
+    state.type = type;
+    state.limit = 40;
+    $('searchInput').value = '';
+    $('tabNco').classList.toggle('active', type === 'nco');
+    $('tabNic').classList.toggle('active', type === 'nic');
+    $('tabNco').setAttribute('aria-pressed', String(type === 'nco'));
+    $('tabNic').setAttribute('aria-pressed', String(type === 'nic'));
+    updateLanguage();
+  }
+
+  async function init() {
+    try {
+      await load();
+      $('languageToggle').addEventListener('click', () => {
+        state.language = state.language === 'ml' ? 'en' : 'ml';
+        updateLanguage();
+      });
+      $('tabNco').addEventListener('click', () => selectType('nco'));
+      $('tabNic').addEventListener('click', () => selectType('nic'));
+      $('searchInput').addEventListener('input', () => {
+        state.limit = 40;
+        render();
+      });
+      $('clearSearch').addEventListener('click', () => {
+        $('searchInput').value = '';
+        state.limit = 40;
+        render();
+        $('searchInput').focus();
+      });
+      $('showMore').addEventListener('click', () => {
+        state.limit += 40;
+        render();
+      });
+      updateLanguage();
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+      }
+    } catch (error) {
+      $('results').textContent = error.message;
+    }
+  }
+
+  init();
+})();
