@@ -1,31 +1,41 @@
-# NCO–NIC Ready Reckoner (simple text edition)
+# NCO–NIC Ready Reckoner
 
 A static bilingual Progressive Web App for the two Population Enumeration questions:
 
 - Q20 – Occupation (NCO)
 - Q21 – Nature of Industry, Trade or Service (NIC)
 
-The interface shows descriptions only. Code-number fields and copy-code controls have been removed. Search matches English and Malayalam descriptions. The selected language controls the displayed text.
+The interface displays the short and full descriptions in English and Malayalam. Search covers the classification code, short descriptions, and full descriptions. Matching terms are highlighted in the results.
+
+## Dataset refresh – 23 December 2026
+
+The application datasets in `public/data/` have been rebuilt from the supplied Kerala Excel workbooks:
+
+- `NIC-Kerala.xlsx` → `public/data/nic.json`
+- `NCO Kerala.xlsx` → `public/data/nco.json`
+
+The workbook's code, English description, Malayalam description, full English description and full Malayalam description columns are used. The duplicate English detail column in the NIC workbook is not needed by the app and is not duplicated in the JSON.
+
+### Validation
+
+| Dataset | Unique codes | Duplicate codes | Blank short descriptions |
+|---|---:|---:|---:|
+| NIC | 464 | 0 | 0 |
+| NCO | 436 | 0 | 0 |
+
+All code rows in the workbooks were included. Full descriptions are present for 463 NIC codes and 435 NCO codes; the remaining final special-service code in each workbook has no full-description text, so the app displays its short descriptions.
 
 ## Cloudflare deployment
 
-This is a static-assets Worker project. Keep `wrangler.jsonc` in the repository root and upload the contents of `public/` into the repository's `public/` folder.
+This is a static-assets Worker project.
 
-Cloudflare build command: leave blank  
-Cloudflare deploy command: `npx wrangler deploy`
+1. Keep `wrangler.jsonc` in the repository root.
+2. Upload/push the contents of this project to the GitHub repository, retaining the `public/` folder.
+3. Cloudflare build command: leave blank.
+4. Cloudflare deploy command: `npx wrangler deploy`.
 
 No database, login or server-side search is required.
 
+## Updating the live app
 
-## Detailed description search
-
-The NIC and NCO datasets now include the full bilingual descriptions from `NIC_NCO_final.xlsx`.
-
-Search checks:
-- NIC/NCO classification code
-- Short English and Malayalam class description
-- Full English and Malayalam class/occupation description
-
-When a search returns a matching record, the app also displays its full bilingual description. The initial list stays compact until a search is entered.
-
-The workbook contains full-description entries for some codes only. For codes without a full-description entry in the workbook, the app continues to search and display the short bilingual description.
+The service-worker cache version has been incremented for this release. After deployment, users should receive the refreshed app and datasets. If an older version remains visible, close and reopen the app or refresh the browser.
