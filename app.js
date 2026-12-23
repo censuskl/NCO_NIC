@@ -10,11 +10,6 @@
       searchIndustry: 'വ്യവസായം, വ്യാപാരം അല്ലെങ്കിൽ സേവനത്തിന്റെ പേര് തിരയുക',
       more: 'കൂടുതൽ',
       noResults: 'ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല',
-      visitorTotal: 'ആകെ സന്ദർശകർ',
-      visitorToday: 'കഴിഞ്ഞ 24 മണിക്കൂർ',
-      visitorActive: 'സജീവം (15 മി.)',
-      visitorActiveTip: 'കഴിഞ്ഞ 15 മിനിറ്റിൽ കണ്ടവർ',
-      visitorOfflineTip: 'ഓൺലൈനിലല്ലെങ്കിൽ അല്ലെങ്കിൽ ബ്ലോക്ക് ചെയ്താൽ കണക്ക് ലഭ്യമാകില്ല',
       countLabel: (shown, total) => `${total} എണ്ണം`,
       countFiltered: (total) => `${total} ഫലങ്ങൾ`
     },
@@ -26,20 +21,10 @@
       searchIndustry: 'Search industry, trade or service',
       more: 'More',
       noResults: 'No results found',
-      visitorTotal: 'Total Visitors',
-      visitorToday: 'Last 24 Hours',
-      visitorActive: 'Active (15m)',
-      visitorActiveTip: 'Unique visitors seen in the last 15 minutes',
-      visitorOfflineTip: 'Stats unavailable offline or when blocked',
       countLabel: (shown, total) => `${total} codes`,
       countFiltered: (total) => `${total} match${total === 1 ? '' : 'es'}`
     }
   };
-
-  const COUNTER_NS = 'censuskl.github.io';
-  const COUNTER_ACTION = 'view';
-  const COUNTER_KEY = 'nco-nic-ready-reckoner';
-  const COUNTER_BASE = `https://counterapi.com/api/${encodeURIComponent(COUNTER_NS)}/${encodeURIComponent(COUNTER_ACTION)}/${encodeURIComponent(COUNTER_KEY)}`;
 
   const state = {
     language: 'ml',
@@ -87,52 +72,6 @@
       ...row,
       _search: normalize([row.code, row.en, row.ml, row.fullEn, row.fullMl].join(' '))
     }));
-  }
-
-  function formatCount(value) {
-    const num = Number(value);
-    return Number.isFinite(num) && num >= 0 ? num.toLocaleString('en-IN') : null;
-  }
-
-  async function fetchCounter(query) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 7000);
-    try {
-      const response = await fetch(`${COUNTER_BASE}?${query}`, {
-        cache: 'no-store',
-        signal: controller.signal
-      });
-      if (!response.ok) return null;
-      const payload = await response.json();
-      return formatCount(payload?.value ?? payload?.count);
-    } catch (_) {
-      return null;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function loadVisitorStats() {
-    const totalEl = $('visitorTotal');
-    const todayEl = $('visitorToday');
-    const activeEl = $('visitorActive');
-    if (!totalEl || !todayEl || !activeEl) return;
-
-    // Record this unique visit first so the 24h and 15m reads include it cleanly.
-    const total = await fetchCounter('unique=true');
-    if (total !== null) {
-      totalEl.textContent = total;
-    } else {
-      $('visitorStats').title = words().visitorOfflineTip;
-      return;
-    }
-
-    const [today, active] = await Promise.all([
-      fetchCounter('timeline=24h&unique=true&readOnly=true'),
-      fetchCounter('timeline=15m&unique=true&readOnly=true')
-    ]);
-    if (today !== null) todayEl.textContent = today;
-    if (active !== null) activeEl.textContent = active;
   }
 
   function currentList() {
@@ -246,10 +185,6 @@
     $('searchInput').placeholder = placeholder;
     $('searchLabel').textContent = placeholder;
     $('noResults').textContent = w.noResults;
-    $('visitorTotalLabel').textContent = w.visitorTotal;
-    $('visitorTodayLabel').textContent = w.visitorToday;
-    $('visitorActiveLabel').innerHTML = `<span class="live-dot" aria-hidden="true"></span>${escapeHtml(w.visitorActive)}`;
-    $('visitorActiveLabel').title = w.visitorActiveTip;
 
     render();
   }
@@ -304,7 +239,6 @@
       });
 
       updateLanguage();
-      loadVisitorStats();
 
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
