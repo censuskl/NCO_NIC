@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182a56">
+  <meta name="description" content="Bilingual occupation and industry description search for Census 2027 Population Enumeration.">
+  <title>NCO–NIC Ready Reckoner</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-title">NCO–NIC Ready Reckoner</div>
+      <button id="languageToggle" class="language-toggle" type="button">English</button>
+    </header>
+
+    <main>
+      <nav class="question-switch" aria-label="Choose question">
+        <button class="question-tab active" id="tabNco" type="button" aria-pressed="true">
+          <span class="question-number">Q20</span>
+          <span id="q20Label">തൊഴിൽ</span>
+        </button>
+        <button class="question-tab" id="tabNic" type="button" aria-pressed="false">
+          <span class="question-number">Q21</span>
+          <span id="q21Label">വ്യവസായം, വ്യാപാരം അല്ലെങ്കിൽ സേവനത്തിന്റെ സ്വഭാവം</span>
+        </button>
+      </nav>
+
+      <section class="lookup-section">
+        <h1 id="questionTitle">തൊഴിൽ</h1>
+        <label class="visually-hidden" id="searchLabel" for="searchInput">തൊഴിൽ പേര് തിരയുക</label>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="തൊഴിൽ പേര് തിരയുക">
+          <button id="clearSearch" class="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+        <div id="results" class="results-list" aria-live="polite"></div>
+        <button id="showMore" class="show-more" type="button" hidden>കൂടുതൽ</button>
+        <p id="noResults" class="no-results" hidden>ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല</p>
+      </section>
+    </main>
+  </div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
