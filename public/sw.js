@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nco-nic-ready-reckoner-v3-full-description';
+const CACHE_NAME = 'nco-nic-ready-reckoner-v4-kerala-workbooks-20261223';
 const APP_FILES = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest',
   '/data/nco.json', '/data/nic.json',
