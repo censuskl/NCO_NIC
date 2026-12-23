@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F4C81">
+  <meta name="description" content="Bilingual occupation and industry description search for Census 2027 Population Enumeration.">
+  <title>NCO–NIC Ready Reckoner</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"></rect><path d="M8 9h8M8 12.5h5M8 16h3"></path></svg>
+        </span>
+        <span class="brand-title">NCO–NIC Ready Reckoner</span>
+      </div>
+      <button id="languageToggle" class="language-toggle" type="button">English</button>
+    </header>
+
+    <section class="visitor-stats glass" id="visitorStats" aria-label="Website visitor statistics">
+      <div class="visitor-stat">
+        <span class="visitor-stat-label" id="visitorTotalLabel">ആകെ സന്ദർശകർ</span>
+        <strong class="visitor-stat-value" id="visitorTotal">—</strong>
+      </div>
+      <div class="visitor-stat">
+        <span class="visitor-stat-label" id="visitorTodayLabel">കഴിഞ്ഞ 24 മണിക്കൂർ</span>
+        <strong class="visitor-stat-value" id="visitorToday">—</strong>
+      </div>
+      <div class="visitor-stat visitor-stat-live">
+        <span class="visitor-stat-label" id="visitorActiveLabel"><span class="live-dot" aria-hidden="true"></span>സജീവം (15 മി.)</span>
+        <strong class="visitor-stat-value" id="visitorActive">—</strong>
+      </div>
+    </section>
+
+    <main>
+      <nav class="question-switch" aria-label="Choose question">
+        <button class="question-tab glass active" id="tabNco" type="button" aria-pressed="true">
+          <span class="question-number">Q20</span>
+          <span class="question-label" id="q20Label">തൊഴിൽ</span>
+        </button>
+        <button class="question-tab glass" id="tabNic" type="button" aria-pressed="false">
+          <span class="question-number">Q21</span>
+          <span class="question-label" id="q21Label">വ്യവസായം, വ്യാപാരം അല്ലെങ്കിൽ സേവനത്തിന്റെ സ്വഭാവം</span>
+        </button>
+      </nav>
+
+      <section class="lookup-section glass">
+        <div class="lookup-header">
+          <h1 id="questionTitle">തൊഴിൽ</h1>
+          <span id="resultCount" class="result-count" aria-live="polite"></span>
+        </div>
+        <label class="visually-hidden" id="searchLabel" for="searchInput">തൊഴിൽ പേര് തിരയുക</label>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="തൊഴിൽ പേര് തിരയുക">
+          <button id="clearSearch" class="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+        <div id="results" class="results-list" aria-live="polite"></div>
+        <button id="showMore" class="show-more" type="button" hidden>കൂടുതൽ</button>
+        <p id="noResults" class="no-results" hidden>ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല</p>
+      </section>
+    </main>
+  </div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

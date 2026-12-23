@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "NCO–NIC Ready Reckoner · Census 2027",
+  "short_name": "NCO–NIC",
+  "description": "Simple Malayalam and English occupation and industry description search.",
+  "lang": "ml",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F6FA",
+  "theme_color": "#123B63",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
