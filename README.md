@@ -99,3 +99,23 @@ Do not run the 25,000-user test against GitHub Pages without confirming that you
 ## Dataset provenance
 
 The `public/data` files in the supplied release are retained from the 23 December 2026 workbook refresh. Dataset counts recorded in that refresh: 464 unique NIC codes and 436 unique NCO codes, with no duplicate codes and no blank short descriptions.
+
+
+## Homepage visitor statistics
+
+This release adds three public counters directly below the application header:
+
+- **Total Visitors:** unique visitors recorded by CounterAPI for the configured namespace/key.
+- **Visitors in Last 24 Hours:** unique visitors in a rolling 24-hour window (not a calendar-day report).
+- **Active in the Last 15 Minutes:** unique visitors seen in the last 15 minutes. This is a recent-activity estimate, not a precise live-online session count.
+
+The counter uses the free public [CounterAPI](https://counterapi.com/) service. No account or API key is required for the basic widget. The service states that it anonymizes IP/browser information into hashes. The counter is a third-party dependency: if it is unavailable or rate-limited, the application search still works, but statistics may remain blank or stale.
+
+CounterAPI documents a soft limit of 100,000 daily requests, which may be lifted after verification. A 25,000-person burst could exceed normal request patterns; contact CounterAPI before a large coordinated launch. Do not assume this free counter service is load-certified for 25,000 simultaneous visits. The counters are public and should not be treated as audited/official attendance figures.
+
+The namespace and key are set in `index.html` as `censuskl.github.io` and `nco-nic-ready-reckoner`. Keep these values unchanged for continuity.
+
+
+
+## Visual theme
+This build uses the Government Blue colour palette. The theme is implemented in CSS and does not add image assets or JavaScript libraries.

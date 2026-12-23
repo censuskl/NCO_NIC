@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nco-nic-github-pages-v5-20261223';
+const CACHE_NAME = 'nco-nic-github-pages-v6-visitor-stats-20261223';
 const APP_FILES = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'

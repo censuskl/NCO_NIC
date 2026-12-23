@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#182a56">
+  <meta name="theme-color" content="#123B63">
   <meta name="description" content="Bilingual occupation and industry description search for Census 2027 Population Enumeration.">
   <title>NCO–NIC Ready Reckoner</title>
   <link rel="manifest" href="./manifest.webmanifest">
@@ -16,6 +16,26 @@
       <div class="brand-title">NCO–NIC Ready Reckoner</div>
       <button id="languageToggle" class="language-toggle" type="button">English</button>
     </header>
+
+    <!-- Public visitor statistics. Counts are provided by CounterAPI. -->
+    <section class="visitor-stats" aria-label="Website visitor statistics">
+      <div class="visitor-stat-card">
+        <span class="visitor-stat-label" id="visitorTotalLabel">ആകെ സന്ദർശകർ</span>
+        <strong class="counterapi visitor-stat-value" ns="censuskl.github.io" action="view" key="nco-nic-ready-reckoner" readOnly="true" unique="true" noIcon="true" noCss="true" noLink="true" noAnim="true">—</strong>
+      </div>
+      <div class="visitor-stat-card">
+        <span class="visitor-stat-label" id="visitorTodayLabel">കഴിഞ്ഞ 24 മണിക്കൂറിലെ സന്ദർശകർ</span>
+        <strong class="counterapi visitor-stat-value" ns="censuskl.github.io" action="view" key="nco-nic-ready-reckoner" timeline="24h" unique="true" readOnly="true" noIcon="true" noCss="true" noLink="true" noAnim="true">—</strong>
+      </div>
+      <div class="visitor-stat-card">
+        <span class="visitor-stat-label" id="visitorActiveLabel">കഴിഞ്ഞ 15 മിനിറ്റിൽ സജീവം</span>
+        <strong class="counterapi visitor-stat-value" ns="censuskl.github.io" action="view" key="nco-nic-ready-reckoner" timeline="15m" unique="true" readOnly="true" noIcon="true" noCss="true" noLink="true" noAnim="true">—</strong>
+      </div>
+      <span class="visitor-stats-note" id="visitorStatsNote">സജീവം = കഴിഞ്ഞ 15 മിനിറ്റിൽ കണ്ടവർ · കണക്കുകൾ നൽകുന്നത്</span>
+      <a class="visitor-provider-link" href="https://counterapi.com/" target="_blank" rel="noopener noreferrer">CounterAPI</a>
+    </section>
+    <!-- This invisible counter records one page-view event per page load. -->
+    <div class="counterapi visitor-counter-tracker" ns="censuskl.github.io" action="view" key="nco-nic-ready-reckoner" invisible="true" unique="true"></div>
 
     <main>
       <nav class="question-switch" aria-label="Choose question">
@@ -43,6 +63,7 @@
       </section>
     </main>
   </div>
+  <script src="https://counterapi.com/c.js?ns=censuskl.github.io" async></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

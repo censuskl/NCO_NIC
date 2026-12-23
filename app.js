@@ -9,7 +9,11 @@
       searchOccupation: 'തൊഴിൽ പേര് തിരയുക',
       searchIndustry: 'വ്യവസായം, വ്യാപാരം അല്ലെങ്കിൽ സേവനത്തിന്റെ പേര് തിരയുക',
       more: 'കൂടുതൽ',
-      noResults: 'ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല'
+      noResults: 'ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല',
+      visitorTotal: 'ആകെ സന്ദർശകർ',
+      visitorToday: 'കഴിഞ്ഞ 24 മണിക്കൂറിലെ സന്ദർശകർ',
+      visitorActive: 'കഴിഞ്ഞ 15 മിനിറ്റിൽ സജീവം',
+      visitorNote: 'സജീവം = കഴിഞ്ഞ 15 മിനിറ്റിൽ കണ്ടവർ · കണക്കുകൾ നൽകുന്നത്'
     },
     en: {
       language: 'മലയാളം',
@@ -18,7 +22,11 @@
       searchOccupation: 'Search occupation',
       searchIndustry: 'Search industry, trade or service',
       more: 'More',
-      noResults: 'No results found'
+      noResults: 'No results found',
+      visitorTotal: 'Total Visitors',
+      visitorToday: 'Visitors in Last 24 Hours',
+      visitorActive: 'Active in Last 15 Minutes',
+      visitorNote: 'Active means seen within the last 15 minutes · Statistics provided by'
     }
   };
 
@@ -173,6 +181,10 @@
     $('searchInput').placeholder = placeholder;
     $('searchLabel').textContent = placeholder;
     $('noResults').textContent = w.noResults;
+    $('visitorTotalLabel').textContent = w.visitorTotal;
+    $('visitorTodayLabel').textContent = w.visitorToday;
+    $('visitorActiveLabel').textContent = w.visitorActive;
+    $('visitorStatsNote').textContent = w.visitorNote;
 
     render();
   }
